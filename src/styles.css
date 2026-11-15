@@ -1243,8 +1243,8 @@ main {
 /* ============ Experiência ============ */
 .experience {
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) 2fr;
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(260px, 0.75fr) 2fr;
+  gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
 
@@ -1313,8 +1313,8 @@ main {
 }
 
 .education {
-  padding: 20px 22px;
-  border-radius: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--stroke);
 }
 
 .education__course {
@@ -1324,19 +1324,7 @@ main {
   line-height: 1.4;
 }
 
-.highlights {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.highlight {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
+/* Número das funcionalidades na página de projeto */
 .highlight__num {
   font-family: var(--serif);
   font-style: italic;
@@ -1344,15 +1332,122 @@ main {
   color: var(--faint);
 }
 
-.highlight h4 {
-  font-size: 1.08rem;
-  font-weight: 600;
+/* Frentes de trabalho: sumário em serif entre fios; uma frente aberta por vez,
+   com a frase embaixo do título (passar o mouse abre no desktop, tocar no celular) */
+.work {
+  border-top: 1px solid var(--stroke);
 }
 
-.highlight p {
-  color: var(--muted);
-  font-size: 0.93rem;
+.work__item {
+  border-bottom: 1px solid var(--stroke);
 }
+
+.work__btn {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: baseline;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.work__btn:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.work__num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--faint);
+  transition: color 0.3s;
+}
+
+.work__title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.3vw, 2rem);
+  line-height: 1.1;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.work__btn:hover .work__title {
+  color: var(--ink);
+}
+
+/* "+" que vira "×" na frente aberta */
+.work__plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+  transition: transform 0.35s var(--ease), color 0.3s;
+}
+
+.work__plus::before,
+.work__plus::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.work__plus::after {
+  transform: rotate(90deg);
+}
+
+.is-active .work__num,
+.is-active .work__plus {
+  color: var(--glow);
+}
+
+.is-active .work__plus {
+  transform: rotate(45deg);
+}
+
+/* Título aberto acende com o mesmo neon da barra de navegação */
+.is-active .work__title {
+  color: #fff;
+  text-shadow:
+    0 0 6px rgba(199, 162, 255, 0.9),
+    0 0 16px rgba(155, 92, 255, 0.8),
+    0 0 32px rgba(155, 92, 255, 0.5);
+}
+
+.work__drop {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.is-active .work__drop {
+  grid-template-rows: 1fr;
+}
+
+.work__text {
+  overflow: hidden;
+  padding-left: 48px;
+  max-width: 62ch;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.work__text::after {
+  content: '';
+  display: block;
+  height: 22px;
+}
+
 
 /* ============ Projetos ============ */
 .projects {
@@ -2285,6 +2380,50 @@ button.bubble:focus-visible {
   }
 }
 
+/* Rótulo curto dos botões só aparece no celular */
+.contact__short {
+  display: none;
+}
+
+/* Celular: texto mais junto, botões dividindo a linha, links numa linha só e um fio
+   separando os contatos do formulário */
+@media (max-width: 720px) {
+  .contact__intro {
+    gap: 14px;
+  }
+  .contact__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-self: stretch;
+    margin-top: 10px;
+  }
+  .contact__actions .glass-btn {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 16px;
+  }
+  .contact__long {
+    display: none;
+  }
+  .contact__short {
+    display: inline;
+  }
+  .contact .socials {
+    align-self: stretch;
+    justify-content: center;
+    gap: 8px 28px;
+    margin-top: 0;
+  }
+  .socials__email {
+    display: none;
+  }
+  .contact__form {
+    padding-top: 28px;
+    border-top: 1px solid var(--stroke);
+  }
+}
+
 @media (max-width: 520px) {
   .contact__row {
     grid-template-columns: 1fr;
@@ -2442,8 +2581,16 @@ button.bubble:focus-visible {
   .hero__meta span:last-child {
     display: none;
   }
-  .highlights {
-    grid-template-columns: 1fr;
+  .work__btn {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    padding: 16px 0;
+  }
+  .work__text {
+    padding-left: 34px;
+    font-size: 0.97rem;
+  }
+  .work__text::after {
+    height: 16px;
   }
   .project {
     min-height: 420px;

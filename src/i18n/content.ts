@@ -34,8 +34,10 @@ type Content = {
     title: string
     text: string
     copy: string
+    copyShort: string
     copied: string
     resume: string
+    resumeShort: string
     form: {
       name: string
       email: string
@@ -82,12 +84,12 @@ export const content: Record<Lang, Content> = {
         { title: 'Estagiária de Desenvolvimento', period: 'Fev 2023 a Fev 2024' },
       ],
       highlights: [
-        { title: 'Front-end multiplataforma', text: 'Interfaces responsivas em Flutter, de terminais compactos a totens, com Design Systems, tempo real via Centrifuge e participação nas decisões de UI/UX.' },
-        { title: 'Back-end e APIs', text: 'Desenvolvimento e manutenção de APIs REST em Go e Java (Quarkus), com MySQL e SQLite: modelagem, migração e versionamento de dados.' },
-        { title: 'Pagamentos e integrações', text: 'Fluxos de pagamento via DLLs em 4+ plataformas e ambientes, incluindo Windows, Linux, totens e terminais de pagamento.' },
-        { title: 'Performance de ponta a ponta', text: 'Otimizações no back-end e no front-end reduziram o tempo de finalização de vendas em mais de 66%, de 15s+ para menos de 5s.' },
-        { title: 'Implantação e qualidade', text: 'Implantação em 15+ clientes, inclusive presencialmente, e roteiros de teste cobrindo 20+ módulos para reduzir bugs em produção.' },
-        { title: 'Eficiência com IA', text: 'Desenvolvimento assistido por IA com especificação e prototipação, levando novos módulos de semanas para dias.' },
+        { title: 'Front-end multiplataforma', text: 'Flutter de terminais compactos a totens, com Design System e tempo real.' },
+        { title: 'Back-end e APIs', text: 'APIs REST em Go e Java (Quarkus), com MySQL e SQLite.' },
+        { title: 'Pagamentos e integrações', text: 'Pagamento via DLLs em Windows, Linux, totens e terminais.' },
+        { title: 'Performance', text: 'Finalização de venda de 15s+ para menos de 5s.' },
+        { title: 'Implantação e qualidade', text: 'Implantação em 20+ clientes e roteiros de teste em 20+ módulos.' },
+        { title: 'Eficiência com IA', text: 'Especificação e protótipo com IA: módulos novos em dias, não semanas.' },
       ],
       education: { label: 'Formação', course: 'Tecnologia em Análise e Desenvolvimento de Sistemas', school: 'FATEC Santana de Parnaíba · 2024' },
     },
@@ -202,8 +204,10 @@ export const content: Record<Lang, Content> = {
       title: 'Vamos criar algo juntos?',
       text: 'Estou aberta a novas oportunidades e conversas sobre desenvolvimento full-stack, integrações e produto.',
       copy: 'Copiar e-mail',
+      copyShort: 'E-mail',
       copied: 'Copiado!',
       resume: 'Ver currículo',
+      resumeShort: 'Currículo',
       form: {
         name: 'Nome',
         email: 'E-mail',
@@ -248,12 +252,12 @@ export const content: Record<Lang, Content> = {
         { title: 'Software Development Intern', period: 'Feb 2023 to Feb 2024' },
       ],
       highlights: [
-        { title: 'Cross-platform front-end', text: 'Responsive Flutter interfaces, from compact terminals to kiosks, with Design Systems, real-time updates via Centrifuge and a voice in UI/UX decisions.' },
-        { title: 'Back-end & APIs', text: 'Building and maintaining REST APIs in Go and Java (Quarkus), with MySQL and SQLite: data modeling, migrations and versioning.' },
-        { title: 'Payments & integrations', text: 'Payment flows via DLLs across 4+ platforms and environments, including Windows, Linux, kiosks and payment terminals.' },
-        { title: 'End-to-end performance', text: 'Back-end and front-end optimizations cut checkout completion time by more than 66%, from 15s+ to under 5s.' },
-        { title: 'Rollout & quality', text: 'Rollouts at 15+ clients, including on site, and test plans covering 20+ modules to reduce production bugs.' },
-        { title: 'AI-assisted efficiency', text: 'AI-assisted development paired with specs and prototyping, shrinking new module delivery from weeks to days.' },
+        { title: 'Cross-platform front-end', text: 'Flutter from compact terminals to kiosks, with a Design System and real-time updates.' },
+        { title: 'Back-end & APIs', text: 'REST APIs in Go and Java (Quarkus), with MySQL and SQLite.' },
+        { title: 'Payments & integrations', text: 'Payments via DLLs on Windows, Linux, kiosks and terminals.' },
+        { title: 'Performance', text: 'Checkout completion from 15s+ to under 5s.' },
+        { title: 'Rollout & quality', text: 'Rollouts at 20+ clients and test plans across 20+ modules.' },
+        { title: 'AI-assisted efficiency', text: 'Specs and prototypes with AI: new modules in days, not weeks.' },
       ],
       education: { label: 'Education', course: 'Associate Degree in Systems Analysis and Development', school: 'FATEC Santana de Parnaíba · 2024' },
     },
@@ -368,8 +372,10 @@ export const content: Record<Lang, Content> = {
       title: "Let's build something together",
       text: "I'm open to new opportunities and conversations about full-stack development, integrations and product.",
       copy: 'Copy email',
+      copyShort: 'Email',
       copied: 'Copied!',
       resume: 'View résumé',
+      resumeShort: 'Résumé',
       form: {
         name: 'Name',
         email: 'Email',

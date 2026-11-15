@@ -53,12 +53,21 @@ export function Contact() {
           </p>
           <h2 className="contact__title chrome-text">{t.contact.title}</h2>
           <p className="contact__text">{t.contact.text}</p>
+          {/* No celular os dois botões dividem a linha, com o rótulo curto */}
           <div className="contact__actions">
             <GlassButton type="button" onClick={copy} icon={<CopyIcon />} aria-live="polite">
-              {copied ? t.contact.copied : t.contact.copy}
+              {copied ? (
+                t.contact.copied
+              ) : (
+                <>
+                  <span className="contact__long">{t.contact.copy}</span>
+                  <span className="contact__short">{t.contact.copyShort}</span>
+                </>
+              )}
             </GlassButton>
             <GlassButton href={links.resume} target="_blank" rel="noreferrer" icon={<DocIcon />}>
-              {t.contact.resume}
+              <span className="contact__long">{t.contact.resume}</span>
+              <span className="contact__short">{t.contact.resumeShort}</span>
             </GlassButton>
           </div>
           <ul className="socials">
@@ -72,7 +81,8 @@ export function Contact() {
                 <GithubIcon /> GitHub
               </a>
             </li>
-            <li>
+            {/* No celular o endereço sai: o botão de copiar já cobre o e-mail */}
+            <li className="socials__email">
               <a href={`mailto:${links.email}`}>
                 <MailIcon /> {links.email}
               </a>

@@ -57,6 +57,15 @@
 [data-theme='light'] .nav__links a[aria-current]::after {
   box-shadow: 0 0 6px rgba(138, 77, 255, 0.8), 0 0 14px rgba(232, 70, 111, 0.4);
 }
+/* Sumário da Trajetória: o mesmo neon contido da barra */
+[data-theme='light'] .is-active .work__title {
+  color: #6a35d8;
+  text-shadow: 0 0 10px rgba(138, 77, 255, 0.45), 0 0 22px rgba(138, 77, 255, 0.25);
+}
+[data-theme='light'] .is-active .work__num,
+[data-theme='light'] .is-active .work__plus {
+  color: #6a35d8;
+}
 [data-theme='light'] .nav__cta:hover {
   background: #3a2a52;
 }
