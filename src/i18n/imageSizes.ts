@@ -31,6 +31,51 @@ export const imageSizes: Record<string, number[]> = {
     540,
     720
   ],
+  '/projects/doti/welcome.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/home.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/today.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/pack.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/missed.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/history.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/symptoms.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/alarm.webp': [
+    360,
+    540,
+    720
+  ],
+  '/projects/doti/dark.webp': [
+    360,
+    540,
+    720
+  ],
   '/projects/leituramiga/desktop-home.webp': [
     800,
     1200,

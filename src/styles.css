@@ -1574,19 +1574,6 @@ main {
     radial-gradient(30% 35% at 90% 85%, #ff6f8e, transparent 70%);
 }
 
-.project--featured {
-  grid-column: 1 / -1;
-  min-height: 420px;
-}
-
-.project--featured .project__name {
-  font-size: clamp(3rem, 7vw, 5.6rem);
-}
-
-.project--featured .project__desc {
-  max-width: 58ch;
-}
-
 .project__name {
   font-family: var(--serif);
   font-weight: 400;
@@ -1686,22 +1673,6 @@ main {
 }
 .project__shots--2 .project__shot--phone:nth-child(2) {
   margin-left: -56px;
-}
-
-/* No destaque, os celulares ficam à direita do texto, cortados pela base do card */
-@media (min-width: 721px) {
-  .project--featured .project__shots {
-    position: absolute;
-    right: clamp(24px, 4vw, 56px);
-    bottom: -40px;
-    padding: 0;
-  }
-  .project--featured .project__shot {
-    width: clamp(120px, 12vw, 156px);
-  }
-  .project--featured .project__body {
-    max-width: calc(100% - clamp(340px, 34vw, 440px));
-  }
 }
 
 /* ============ Stack (bolhas) ============ */

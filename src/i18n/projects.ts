@@ -195,6 +195,149 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'doti',
+    hue: 'violet',
+    screenTone: '#ece9ff',
+    featured: true,
+    stack: ['Claude Code', 'Kotlin', 'Jetpack Compose', 'Room', 'DataStore'],
+    links: {},
+    mockups: [
+      { kind: 'phone', src: '/projects/doti/welcome.webp', ratio: 1179 / 2556, alt: { pt: 'Boas-vindas do Doti', en: 'Doti welcome screen' } },
+      { kind: 'phone', src: '/projects/doti/home.webp', ratio: 1440 / 3120, alt: { pt: 'Tela Hoje com a pílula tomada', en: 'Today screen with the pill taken' } },
+      { kind: 'phone', src: '/projects/doti/pack.webp', ratio: 1440 / 3120, alt: { pt: 'Cartela com o estado de cada dia', en: 'Pack with the state of each day' } },
+    ],
+    gallery: [
+      { kind: 'phone', src: '/projects/doti/today.webp', ratio: 1440 / 3120, alt: { pt: 'Tela Hoje na hora da pílula', en: 'Today screen at pill time' } },
+      { kind: 'phone', src: '/projects/doti/missed.webp', ratio: 1179 / 2556, alt: { pt: 'Confirmação dos comprimidos esquecidos', en: 'Confirming missed pills' } },
+      { kind: 'phone', src: '/projects/doti/history.webp', ratio: 1440 / 3120, alt: { pt: 'Histórico do mês', en: 'Monthly history' } },
+      { kind: 'phone', src: '/projects/doti/symptoms.webp', ratio: 1440 / 3120, alt: { pt: 'Como estou hoje: sintomas', en: 'How I feel today: symptoms' } },
+      { kind: 'phone', src: '/projects/doti/alarm.webp', ratio: 1179 / 2556, alt: { pt: 'Alarme em tela cheia', en: 'Full-screen alarm' } },
+      { kind: 'phone', src: '/projects/doti/dark.webp', ratio: 1440 / 3120, tone: '#1e1c40', alt: { pt: 'Tema escuro "Noite lavanda"', en: '"Lavender night" dark theme' } },
+    ],
+    copy: {
+      pt: {
+        name: 'Doti',
+        tagline: 'Lembrete da pílula anticoncepcional',
+        badge: 'Projeto pessoal',
+        summary:
+          'Um lembrete calmo e privado para quem toma pílula anticoncepcional, do conceito visual ao app Android, com desenvolvimento assistido por IA.',
+        intro:
+          'Um lembrete calmo e privado para quem toma pílula anticoncepcional. O Doti responde "já tomei hoje?" no primeiro olhar, avisa na hora da dose, ajuda a conferir comprimidos esquecidos e lembra de comprar a próxima cartela. Tudo sem culpa e sem conta: os dados ficam no aparelho.',
+        meta: [
+          { label: 'Tipo', value: 'Projeto pessoal' },
+          { label: 'Papel', value: 'Produto, UX/UI e desenvolvimento' },
+          { label: 'Plataforma', value: 'Android, em português, inglês e espanhol' },
+          { label: 'Método', value: 'Desenvolvimento assistido por IA' },
+        ],
+        context: {
+          title: 'O problema',
+          paragraphs: [
+            'Apps de pílula costumam repetir o rosa e o floral da categoria, e lembrar de uma dose vira mais uma tarefa. No dia a dia, a pergunta é simples: já tomei hoje? E quando um comprimido fica para trás, o momento pede calma, não bronca.',
+            'O Doti foi pensado para quem acabou de começar a primeira cartela, para quem tem uma rotina irregular e para quem vive deixando a cartela acabar. A resposta precisa vir em um segundo, e os dados precisam ficar só com a pessoa.',
+          ],
+        },
+        role: {
+          title: 'Minha atuação',
+          items: [
+            'Especificação, público e direção de produto.',
+            'Identidade: o Doti é uma bolha da cartela, um domo translúcido sobre um anel de alumínio.',
+            'UX/UI testando várias versões de cada tela, do mascote ao tema escuro, com um tom de voz acolhedor em três idiomas.',
+            'Implementação assistida por IA (Claude Code), testes e preparação para a Play Store.',
+          ],
+        },
+        features: {
+          title: 'Funcionalidades',
+          items: [
+            { title: 'Tela Hoje', text: 'O estado do dia em um olhar, com o Doti e o botão "Tomei", que pode ser desfeito.' },
+            { title: 'Cartela', text: '10 formatos: 21, 22, 24 ou 26 ativas com pausa ou pílulas inativas, e 28 ou 30 seguidas.' },
+            { title: 'Lembretes', text: 'Notificação que repete a cada 15, 30 ou 60 minutos, ou alarme em tela cheia, com "Tomei" e "Soneca" direto do aviso.' },
+            { title: 'Esquecimento', text: 'Você confirma quais comprimidos esqueceu e vê um resumo, sem orientação clínica, com acesso à bula do seu anticoncepcional.' },
+            { title: 'Seu anticoncepcional', text: 'Cadastro opcional com nome, dosagem, fabricante e bula em PDF ou link.' },
+            { title: 'Próxima cartela', text: 'Pausa, nova cartela e aviso de compra com antecedência configurável.' },
+            { title: 'Sintomas e histórico', text: '"Como estou hoje" e um histórico em três visões: datas, cartelas e anotações.' },
+            { title: 'Widgets e tema escuro', text: 'Widgets de tela inicial e o tema "Noite lavanda", igual ao do celular, claro ou escuro.' },
+          ],
+        },
+        decisions: {
+          title: 'Decisões de design e engenharia',
+          items: [
+            { title: 'A cartela como metáfora', text: 'Tudo nasce do blister: a bolha do Doti, os alvéolos dos dias e o alumínio dos cards. A identidade ficou autoral na quarta rodada de exploração, depois de descartar cores vivas e animação demais.' },
+            { title: 'Estado por forma, não só por cor', text: 'Tomada, atrasada, esquecida, pausa e futura têm formas diferentes na cartela, para quem não distingue as cores também entender o dia.' },
+            { title: 'Sem culpa e sem orientação clínica', text: 'O app não recomenda conduta. No esquecimento, só um dia sem registro pode ser confirmado, e o resumo mostra os fatos e a bula.' },
+            { title: 'Privado por padrão', text: 'Sem conta, sem analytics e sem permissão de internet. Registros em Room, configuração em DataStore e backup do sistema desligado.' },
+            { title: 'Camadas que se conferem', text: 'Com a IA, escolhi Kotlin e Jetpack Compose em camadas de domínio, aplicação, infraestrutura e interfaces. Konsist confere as regras da arquitetura, Roborazzi compara as telas com imagens gravadas e testes de ponta a ponta rodam no aparelho.' },
+          ],
+        },
+        outcome: {
+          title: 'Aprendizados',
+          paragraphs: [
+            'No Doti, o mais difícil foi decidir o que o app não diz: ele não dá bronca, não dá orientação médica e não manda dados para fora do celular. Antes de programar, comparei versões de cada tela lado a lado e anotei por que escolhi cada uma. Assim a IA escrevia o código rápido, e as decisões continuavam comigo.',
+          ],
+        },
+      },
+      en: {
+        name: 'Doti',
+        tagline: 'Birth control pill reminder',
+        badge: 'Personal project',
+        summary:
+          'A calm, private reminder for people on the birth control pill, from visual concept to Android app, built with AI-assisted development.',
+        intro:
+          'A calm, private reminder for people on the birth control pill. Doti answers "did I take it today?" at a glance, reminds you at dose time, helps you check missed pills and reminds you to buy the next pack. No guilt and no account: your data stays on the device.',
+        meta: [
+          { label: 'Type', value: 'Personal project' },
+          { label: 'Role', value: 'Product, UX/UI and development' },
+          { label: 'Platform', value: 'Android, in English, Portuguese and Spanish' },
+          { label: 'Method', value: 'AI-assisted development' },
+        ],
+        context: {
+          title: 'The problem',
+          paragraphs: [
+            'Pill apps tend to repeat the pink, floral look of the category, and remembering a dose becomes one more chore. Day to day, the question is simple: did I take it today? And when a pill gets missed, the moment calls for calm, not a scolding.',
+            'Doti was designed for people starting their first pack, people with irregular routines and people who keep running out of pills. The answer has to come in a second, and the data has to stay with the person.',
+          ],
+        },
+        role: {
+          title: 'My role',
+          items: [
+            'Specs, audience and product direction.',
+            'Identity: Doti is a blister bubble, a translucent dome over an aluminum ring.',
+            'UX/UI by trying several versions of each screen, from the mascot to the dark theme, with a warm tone of voice in three languages.',
+            'AI-assisted implementation (Claude Code), testing and Play Store preparation.',
+          ],
+        },
+        features: {
+          title: 'Features',
+          items: [
+            { title: 'Today screen', text: 'The state of the day at a glance, with Doti and a "Taken" button you can undo.' },
+            { title: 'Pack', text: '10 formats: 21, 22, 24 or 26 active pills followed by a break or inactive pills, and 28 or 30 in a row.' },
+            { title: 'Reminders', text: 'A notification that repeats every 15, 30 or 60 minutes, or a full-screen alarm, with "Taken" and "Snooze" right from it.' },
+            { title: 'Missed pills', text: 'You confirm which pills you missed and see a summary, with no clinical advice, plus quick access to your pill leaflet.' },
+            { title: 'Your pill', text: 'Optional details with name, dosage, manufacturer and the leaflet as a PDF or link.' },
+            { title: 'Next pack', text: 'Break week, new pack and a buying reminder with configurable lead time.' },
+            { title: 'Symptoms & history', text: '"How I feel today" and a history in three views: dates, packs and notes.' },
+            { title: 'Widgets & dark theme', text: 'Home screen widgets and the "Lavender night" theme, following the phone, light or dark.' },
+          ],
+        },
+        decisions: {
+          title: 'Design & engineering decisions',
+          items: [
+            { title: 'The pack as the metaphor', text: 'Everything comes from the blister: the Doti bubble, the pill sockets and the aluminum cards. The identity became its own in the fourth exploration round, after dropping bright colors and too much animation.' },
+            { title: 'State by shape, not just color', text: 'Taken, late, missed, break and upcoming days have different shapes on the pack, so people who cannot tell the colors apart still read the day.' },
+            { title: 'No guilt, no clinical advice', text: 'The app never recommends what to do. For missed pills, only a day with no record can be confirmed, and the summary shows the facts and the leaflet.' },
+            { title: 'Private by default', text: 'No account, no analytics and no internet permission. Records in Room, settings in DataStore and system backup turned off.' },
+            { title: 'Layers that check themselves', text: 'Working with AI, I chose Kotlin and Jetpack Compose with domain, application, infrastructure and interface layers. Konsist checks the architecture rules, Roborazzi compares screens against recorded images and end-to-end tests run on the device.' },
+          ],
+        },
+        outcome: {
+          title: 'Learnings',
+          paragraphs: [
+            "With Doti, the hardest part was deciding what the app doesn't say: it doesn't scold, it doesn't give medical advice and it doesn't send data off the phone. Before coding, I compared versions of each screen side by side and wrote down why I picked each one. That way the AI wrote the code fast, and the decisions stayed with me.",
+          ],
+        },
+      },
+    },
+  },
+  {
     slug: 'kynori',
     hue: 'violet',
     screenTone: '#faf6f1',

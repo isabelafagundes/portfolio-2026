@@ -5,10 +5,11 @@ import { useParallax } from '../hooks/useScrollMorph'
 import { SectionHeader } from './SectionHeader'
 import { thumb } from './Mockups'
 
-/** A tela inicial de cada projeto (celular), para ilustrar o Sobre. */
-const covers = projects.map((p) => {
-  const phones = p.mockups.filter((m) => m.kind === 'phone')
-  return { slug: p.slug, src: (phones.find((m) => m.src.includes('/home')) ?? phones[0]).src }
+/** A tela inicial de três projetos (celular), para ilustrar o Sobre; o do meio fica em destaque. */
+const COVERS = ['atendimento', 'doti', 'kynori']
+const covers = COVERS.map((slug) => {
+  const phones = projects.find((p) => p.slug === slug)!.mockups.filter((m) => m.kind === 'phone')
+  return { slug, src: (phones.find((m) => m.src.includes('/home')) ?? phones[0]).src }
 })
 
 export function About() {
