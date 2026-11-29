@@ -1527,12 +1527,21 @@ main {
 
 .project__top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 10px 12px;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.75);
+}
+
+/* Número do card e ano lado a lado */
+.project__when {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .project__index {
@@ -1549,6 +1558,7 @@ main {
   background: rgba(255, 255, 255, 0.08);
   font-size: 0.66rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .project__body {
@@ -1556,14 +1566,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.project__tagline {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
 }
 
 .project--ember .project__aura {
@@ -1588,17 +1590,27 @@ main {
 }
 
 /* Tecnologias como texto corrido: informação, não ação */
+/* Toda tecnologia leva uma "/" antes; a lista começa 22px para a esquerda e essa faixa
+   é cortada, então a barra do começo de cada linha some quando a lista quebra */
 .project__stack {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
+  margin-left: -22px;
+  clip-path: inset(0 0 0 22px);
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.project__stack li + li::before {
+.project__stack li {
+  white-space: nowrap;
+}
+
+.project__stack li::before {
   content: '/';
-  margin: 0 10px;
+  display: inline-block;
+  width: 22px;
+  text-align: center;
   opacity: 0.45;
 }
 

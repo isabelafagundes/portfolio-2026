@@ -7,10 +7,11 @@
     border-color 0.4s var(--ease);
 }
 
-/* "Ver projeto": botão sólido logo após a descrição, o único elemento cheio do card */
+/* "Ver projeto": botão sólido que fecha o card, o único elemento cheio dele */
 .project__cta {
   display: inline-flex;
   align-self: flex-start;
+  margin-top: 8px;
   align-items: center;
   gap: 10px;
   min-height: 48px;
@@ -132,6 +133,12 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--soft);
+}
+
+/* Ano ao lado da tagline, um tom abaixo */
+.case__year {
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .case__name {

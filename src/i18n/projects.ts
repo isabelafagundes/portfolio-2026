@@ -10,6 +10,8 @@ type Copy = {
   name: string
   tagline: string
   badge: string
+  /** Ano (ou período) do projeto, mostrado no card e ao lado da tagline. */
+  year: string
   /** Texto curto usado no card da home. */
   summary: string
   /** Abertura da página do projeto. */
@@ -28,6 +30,7 @@ export type Project = {
   /** Cor da barra de status das molduras de celular (topo das telas do app). */
   screenTone: string
   featured?: boolean
+  /** Tecnologias; o card mostra só as quatro primeiras e a página mostra todas. */
   stack: string[]
   links: { site?: string; store?: string; preview?: string; github?: string[] }
   /** Vídeos do YouTube incorporados na página: `id` do vídeo e formato (horizontal ou Short). */
@@ -45,7 +48,7 @@ export const projects: Project[] = [
     hue: 'ember',
     screenTone: '#fdfdfd',
     featured: true,
-    stack: ['Flutter', 'Dart', 'SiTef', 'NF-e · NFC-e', 'Integrações nativas', 'Android'],
+    stack: ['Flutter', 'Dart', 'SiTef', 'Android', 'NF-e · NFC-e', 'Integrações nativas'],
     links: {
       site: 'https://hipcomerp.com.br/produtos/aplicativos/atendimento',
       store: 'https://play.google.com/store/apps/details?id=br.com.hipcom.mercurio_app',
@@ -70,10 +73,11 @@ export const projects: Project[] = [
         name: 'Atendimento by Hipcom',
         tagline: 'Atendimento multiplataforma para restaurantes',
         badge: 'Profissional · HIPCOM',
+        year: '2023 até hoje',
         summary:
-          'Sistema multiplataforma que conecta todo o atendimento de restaurantes, do pedido à produção e do pagamento à nota fiscal, direto na mesa do cliente.',
+          'Sistema para restaurantes que leva o pedido, o pagamento e a nota fiscal até a mesa do cliente.',
         intro:
-          'Um sistema multiplataforma para gestão e otimização do atendimento em restaurantes, que conecta todas as etapas da operação: do registro do pedido e envio à produção até o pagamento e a emissão fiscal, direto na mesa do cliente.',
+          'Um sistema para restaurantes que registra o pedido na mesa, envia para a cozinha, recebe o pagamento e emite a nota fiscal no mesmo aparelho.',
         meta: [
           { label: 'Tipo', value: 'Produto comercial' },
           { label: 'Empresa', value: 'HIPCOM ERP' },
@@ -83,20 +87,20 @@ export const projects: Project[] = [
         context: {
           title: 'Contexto',
           paragraphs: [
-            'Em um restaurante, cada etapa do atendimento costuma viver em um lugar diferente: o pedido no papel, a produção na cozinha, o pagamento no caixa. Cada deslocamento é tempo perdido para a equipe e espera para o cliente.',
-            'O Atendimento by Hipcom reúne tudo isso em um só fluxo. Com comandas de mesa ou avulsas, ele se adapta a operações de balcão, salão e autoatendimento, levando pagamento, impressão e documentos fiscais até a mesa.',
+            'Em muitos restaurantes, o pedido é anotado no papel, preparado na cozinha e pago no caixa. Cada ida e volta atrasa a equipe e faz o cliente esperar.',
+            'O Atendimento junta essas etapas num app só, com comanda de mesa ou avulsa, no balcão, no salão ou no autoatendimento.',
           ],
         },
         role: {
           title: 'Minha atuação',
           intro:
-            'Atuei por quase 4 anos no desenvolvimento e na evolução do produto, da implementação de funcionalidades e integrações a otimizações, implantação e suporte em produção. O foco foi o front-end em Flutter, mas o trabalho também envolveu integrações nativas, serviços de back-end e fluxos de pagamento e emissão fiscal.',
+            'Trabalho no produto há quase 4 anos, principalmente no front-end em Flutter. Também cuido de integrações nativas, serviços de back-end e dos fluxos de pagamento e nota fiscal, e acompanho implantações e o suporte em produção.',
           items: [
-            { title: 'Interfaces multiplataforma', text: 'Interfaces intuitivas e responsivas, adaptadas de smartphones e terminais compactos até grandes totens de autoatendimento.' },
-            { title: 'Integrações de pagamento', text: 'Desenvolvimento e manutenção de integrações com SiTef e terminais de pagamento: comunicação com o equipamento, processamento de transações e tratamento dos diferentes cenários da operação.' },
-            { title: 'Performance de ponta a ponta', text: 'Refatoração dos fluxos críticos de finalização de venda e emissão fiscal, do back-end ao front-end, para reduzir o tempo de processamento e melhorar a experiência de quem opera.' },
-            { title: 'Evolução funcional', text: 'Gestão de comandas, personalização de pedidos, acompanhamento da produção, pagamentos e impressão de documentos.' },
-            { title: 'Implantação e suporte', text: 'Mais de 15 implantações em clientes, com acompanhamento presencial, investigação de problemas em ambientes reais e melhorias guiadas pela operação.' },
+            { title: 'Telas para vários aparelhos', text: 'Interfaces para celulares, terminais de pagamento com tela pequena e totens de autoatendimento.' },
+            { title: 'Integrações de pagamento', text: 'Integrações com o SiTef e com terminais de pagamento, incluindo a comunicação com o aparelho e o tratamento de cada resposta da transação.' },
+            { title: 'Performance', text: 'Refatorei a finalização da venda e a emissão da nota no back-end e no front-end, e o tempo caiu de mais de 15s para menos de 5s.' },
+            { title: 'Funcionalidades', text: 'Comandas, pedidos personalizados, acompanhamento da cozinha, pagamentos e impressão.' },
+            { title: 'Implantação e suporte', text: 'Mais de 20 implantações, algumas presenciais, investigando problemas no ambiente do cliente e levando as correções para o produto.' },
           ],
         },
         features: {
@@ -104,28 +108,28 @@ export const projects: Project[] = [
           items: [
             { title: 'Modalidades de atendimento', text: 'Comandas de mesa e avulsas, com mesas organizadas por ambiente, para balcão, salão ou autoatendimento.' },
             { title: 'Pedidos sob medida', text: 'Adicionais e observações em cada item, cancelamento de itens e transferência de comandas.' },
-            { title: 'Produção em tempo real', text: 'Os pedidos seguem direto para a produção, e o preparo pode ser acompanhado em tempo real.' },
-            { title: 'Pagamento na mesa', text: 'Integração com terminais Gertec, Clover e Cielo, com taxa de serviço e divisão da conta por pessoa, sem precisar ir até o caixa.' },
-            { title: 'Fiscal e impressão', text: 'Emissão de NF-e e NFC-e e impressão de contas, documentos fiscais e comprovantes de pagamento.' },
-            { title: 'Autoatendimento', text: 'A mesma solução se adapta a totens de autoatendimento e a pedidos via QR Code.' },
-            { title: 'Cardápio visual', text: 'Cardápio com fotos e organizado por categorias, com busca para encontrar qualquer item rápido durante o atendimento.' },
-            { title: 'Gestão e análise', text: 'Módulos de gestão e de análise, com gráficos para acompanhar o movimento, no mesmo app usado no salão.' },
+            { title: 'Produção em tempo real', text: 'O pedido vai direto para a cozinha, e dá para acompanhar o preparo em tempo real.' },
+            { title: 'Pagamento na mesa', text: 'Terminais Gertec, Clover e Cielo, com taxa de serviço e divisão da conta por pessoa.' },
+            { title: 'Fiscal e impressão', text: 'Emissão de NF-e e NFC-e e impressão de contas e comprovantes.' },
+            { title: 'Autoatendimento', text: 'O mesmo app roda em totens e aceita pedidos por QR Code.' },
+            { title: 'Cardápio visual', text: 'Fotos, categorias e busca para achar qualquer item durante o atendimento.' },
+            { title: 'Gestão e análise', text: 'Gestão e gráficos do movimento no mesmo app usado no salão.' },
           ],
         },
         decisions: {
           title: 'Desafios técnicos',
           items: [
-            { title: 'Uma interface, muitos formatos', text: 'O mesmo produto roda em smartphones, terminais de pagamento com telas compactas e totens verticais e horizontais, cada um com seu próprio contexto de uso.' },
-            { title: 'Software que conversa com hardware', text: 'Pagamentos dependem da comunicação com equipamentos físicos e bibliotecas como o SiTef. O fluxo precisa se manter claro e confiável em todos os cenários da operação.' },
-            { title: 'Performance no momento crítico', text: 'Finalizar a venda e emitir a nota é o momento em que o cliente está esperando. Otimizar esse fluxo exigiu atuar do back-end ao front-end.' },
-            { title: 'Do código ao salão', text: 'Acompanhar implantações presencialmente mostrou problemas que só aparecem na operação real. Esses aprendizados viraram fonte direta de melhorias no produto.' },
+            { title: 'Vários formatos de tela', text: 'O mesmo app roda em celulares, terminais de tela pequena e totens na vertical e na horizontal.' },
+            { title: 'Pagamento depende de hardware', text: 'O pagamento passa por equipamentos físicos e pelo SiTef, e o fluxo precisa continuar claro quando o aparelho falha ou demora.' },
+            { title: 'A espera no fim da venda', text: 'Finalizar a venda e emitir a nota é quando o cliente está esperando. Para acelerar essa etapa, mexi no back-end e no front-end.' },
+            { title: 'Implantação presencial', text: 'Nas implantações presenciais apareceram problemas que só acontecem na operação real, e eles viraram melhorias no produto.' },
           ],
         },
         outcome: {
           title: 'Impacto e aprendizados',
           paragraphs: [
-            'Trabalhar no Atendimento by Hipcom me deu experiência com um produto comercial usado em operações reais, em que performance, confiabilidade e usabilidade não são opcionais.',
-            'Os desafios foram muito além das interfaces: comunicação entre plataformas, integração com equipamentos físicos, fluxos fiscais e problemas em produção. Isso fortaleceu minha visão end-to-end: hoje entendo como decisões de arquitetura, interface e performance chegam direto na experiência do usuário e na eficiência do negócio.',
+            'No Atendimento aprendi a trabalhar num produto comercial em uso diário, em que uma tela lenta ou um pagamento travado atrasam o cliente na hora.',
+            'O trabalho passou por integração com equipamentos, nota fiscal e problemas em produção. Hoje consigo ver como uma decisão de arquitetura aparece no tempo de espera de quem está na mesa.',
           ],
         },
       },
@@ -133,10 +137,11 @@ export const projects: Project[] = [
         name: 'Atendimento by Hipcom',
         tagline: 'Cross-platform restaurant service',
         badge: 'Professional · HIPCOM',
+        year: '2023 to now',
         summary:
-          'Cross-platform system that connects the whole restaurant service flow, from order to kitchen and from payment to invoice, right at the table.',
+          'A restaurant system that brings the order, the payment and the tax invoice to the guest’s table.',
         intro:
-          'A cross-platform system for managing and streamlining restaurant service, connecting every step of the operation: from taking the order and sending it to the kitchen to payment and tax invoicing, right at the guest’s table.',
+          'A restaurant system that takes the order at the table, sends it to the kitchen, collects the payment and issues the tax invoice on the same device.',
         meta: [
           { label: 'Type', value: 'Commercial product' },
           { label: 'Company', value: 'HIPCOM ERP' },
@@ -146,20 +151,20 @@ export const projects: Project[] = [
         context: {
           title: 'Context',
           paragraphs: [
-            'In a restaurant, each step of service usually lives somewhere else: the order on paper, preparation in the kitchen, payment at the cashier. Every trip in between is lost time for staff and waiting time for guests.',
-            'Atendimento by Hipcom brings it all into a single flow. With table and standalone tabs, it adapts to counter, dining room and self-service operations, bringing payment, printing and tax documents to the table.',
+            'In many restaurants, the order is written on paper, prepared in the kitchen and paid at the cashier. Every trip back and forth slows the staff down and keeps guests waiting.',
+            'Atendimento puts these steps in one app, with table or standalone tabs, at the counter, in the dining room or at a kiosk.',
           ],
         },
         role: {
           title: 'My role',
           intro:
-            'I worked on the product for almost 4 years, from building features and integrations to optimization, rollout and production support. My focus was the Flutter front-end, but the work also covered native integrations, back-end services and payment and tax invoicing flows.',
+            'I have worked on the product for almost 4 years, mostly on the Flutter front-end. I also handle native integrations, back-end services and the payment and tax invoice flows, and I follow rollouts and production support.',
           items: [
-            { title: 'Cross-platform interfaces', text: 'Intuitive, responsive interfaces adapted from smartphones and compact terminals to large self-service kiosks.' },
-            { title: 'Payment integrations', text: 'Building and maintaining integrations with SiTef and payment terminals: device communication, transaction processing and handling the many scenarios of a real operation.' },
-            { title: 'End-to-end performance', text: 'Refactoring the critical checkout and tax invoicing flows, from back-end to front-end, to cut processing time and improve the operator experience.' },
-            { title: 'Feature development', text: 'Tab management, order customization, kitchen tracking, payments and document printing.' },
-            { title: 'Rollout & support', text: 'Over 15 client rollouts, including on-site support, investigating issues in real environments and shipping improvements driven by the operation.' },
+            { title: 'Screens for many devices', text: 'Interfaces for phones, small-screen payment terminals and self-service kiosks.' },
+            { title: 'Payment integrations', text: 'Integrations with SiTef and payment terminals, including device communication and handling every transaction response.' },
+            { title: 'Performance', text: 'I refactored checkout and invoice issuing on the back-end and front-end, and the time dropped from over 15s to under 5s.' },
+            { title: 'Features', text: 'Tabs, custom orders, kitchen tracking, payments and printing.' },
+            { title: 'Rollout & support', text: 'Over 20 rollouts, some on site, investigating issues in the client’s environment and turning the fixes into product changes.' },
           ],
         },
         features: {
@@ -167,28 +172,28 @@ export const projects: Project[] = [
           items: [
             { title: 'Service modes', text: 'Table and standalone tabs, with tables organized by area, for counter, dining room or self-service.' },
             { title: 'Custom orders', text: 'Add-ons and notes on every item, item cancellation and tab transfers.' },
-            { title: 'Real-time kitchen', text: 'Orders go straight to preparation, which can be tracked in real time.' },
-            { title: 'Pay at the table', text: 'Integration with Gertec, Clover and Cielo terminals, with service charge and per-person bill splitting, so no one has to walk to the cashier.' },
-            { title: 'Tax & printing', text: 'NF-e and NFC-e tax invoices, plus printing of bills, tax documents and payment receipts.' },
-            { title: 'Self-service', text: 'The same solution adapts to self-service kiosks and QR Code ordering.' },
-            { title: 'Visual menu', text: 'A photo menu organized by category, with search to find any item quickly during service.' },
-            { title: 'Management & insights', text: 'Management and analytics modules, with charts to follow the day’s activity, in the same app used on the floor.' },
+            { title: 'Real-time kitchen', text: 'Orders go straight to the kitchen, and you can follow the preparation in real time.' },
+            { title: 'Pay at the table', text: 'Gertec, Clover and Cielo terminals, with service charge and per-person bill splitting.' },
+            { title: 'Tax & printing', text: 'NF-e and NFC-e tax invoices and printed bills and receipts.' },
+            { title: 'Self-service', text: 'The same app runs on kiosks and takes QR Code orders.' },
+            { title: 'Visual menu', text: 'Photos, categories and search to find any item during service.' },
+            { title: 'Management & insights', text: 'Management and activity charts in the same app used on the floor.' },
           ],
         },
         decisions: {
           title: 'Technical challenges',
           items: [
-            { title: 'One interface, many formats', text: 'The same product runs on smartphones, payment terminals with compact screens and vertical and horizontal kiosks, each with its own context of use.' },
-            { title: 'Software talking to hardware', text: 'Payments depend on communicating with physical devices and libraries like SiTef. The flow has to stay clear and reliable in every operational scenario.' },
-            { title: 'Performance when it matters', text: 'Closing the sale and issuing the invoice is exactly when the guest is waiting. Optimizing that flow meant working from back-end to front-end.' },
-            { title: 'From code to the dining room', text: 'Following rollouts on site surfaced problems that only appear in real operations. Those findings became a direct source of product improvements.' },
+            { title: 'Many screen formats', text: 'The same app runs on phones, small-screen terminals and kiosks in portrait and landscape.' },
+            { title: 'Payments depend on hardware', text: 'Payment goes through physical devices and SiTef, and the flow has to stay clear when a device fails or is slow.' },
+            { title: 'The wait at checkout', text: 'Closing the sale and issuing the invoice is when the guest is waiting. To speed it up, I worked on both the back-end and the front-end.' },
+            { title: 'On-site rollouts', text: 'On-site rollouts showed problems that only happen in real operations, and they became product improvements.' },
           ],
         },
         outcome: {
           title: 'Impact & learnings',
           paragraphs: [
-            'Working on Atendimento by Hipcom gave me experience with a commercial product used in real operations, where performance, reliability and usability are not optional.',
-            'The challenges went far beyond interfaces: cross-platform communication, integration with physical devices, tax flows and production issues. It strengthened my end-to-end view: I now understand how architecture, interface and performance decisions reach the user experience and the efficiency of the business.',
+            'Atendimento taught me to work on a commercial product in daily use, where a slow screen or a stuck payment keeps a guest waiting right away.',
+            'The work covered device integration, tax invoices and production issues. I can now see how an architecture decision shows up in the wait time of someone at the table.',
           ],
         },
       },
@@ -199,7 +204,7 @@ export const projects: Project[] = [
     hue: 'violet',
     screenTone: '#ece9ff',
     featured: true,
-    stack: ['Claude Code', 'Kotlin', 'Jetpack Compose', 'Room', 'DataStore'],
+    stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Claude Code', 'DataStore'],
     links: {},
     mockups: [
       { kind: 'phone', src: '/projects/doti/welcome.webp', ratio: 1179 / 2556, alt: { pt: 'Boas-vindas do Doti', en: 'Doti welcome screen' } },
@@ -219,10 +224,11 @@ export const projects: Project[] = [
         name: 'Doti',
         tagline: 'Lembrete da pílula anticoncepcional',
         badge: 'Projeto pessoal',
+        year: '2026',
         summary:
-          'Um lembrete calmo e privado para quem toma pílula anticoncepcional, do conceito visual ao app Android, com desenvolvimento assistido por IA.',
+          'Um lembrete calmo e privado da pílula anticoncepcional, que desenhei e construí com desenvolvimento assistido por IA.',
         intro:
-          'Um lembrete calmo e privado para quem toma pílula anticoncepcional. O Doti responde "já tomei hoje?" no primeiro olhar, avisa na hora da dose, ajuda a conferir comprimidos esquecidos e lembra de comprar a próxima cartela. Tudo sem culpa e sem conta: os dados ficam no aparelho.',
+          'Um app Android que avisa na hora da pílula, mostra na primeira tela se a dose de hoje já foi tomada e ajuda a conferir comprimidos esquecidos. Não pede conta, e os dados ficam no celular.',
         meta: [
           { label: 'Tipo', value: 'Projeto pessoal' },
           { label: 'Papel', value: 'Produto, UX/UI e desenvolvimento' },
@@ -232,8 +238,8 @@ export const projects: Project[] = [
         context: {
           title: 'O problema',
           paragraphs: [
-            'Apps de pílula costumam repetir o rosa e o floral da categoria, e lembrar de uma dose vira mais uma tarefa. No dia a dia, a pergunta é simples: já tomei hoje? E quando um comprimido fica para trás, o momento pede calma, não bronca.',
-            'O Doti foi pensado para quem acabou de começar a primeira cartela, para quem tem uma rotina irregular e para quem vive deixando a cartela acabar. A resposta precisa vir em um segundo, e os dados precisam ficar só com a pessoa.',
+            'Apps de pílula costumam repetir o rosa e o floral da categoria, e registrar a dose vira mais uma tarefa. A pergunta do dia a dia é simples: já tomei hoje? Quando um comprimido fica para trás, a pessoa precisa de informação clara, sem bronca.',
+            'Pensei no Doti para quem está na primeira cartela, para quem tem rotina irregular e para quem vive deixando a cartela acabar.',
           ],
         },
         role: {
@@ -241,7 +247,7 @@ export const projects: Project[] = [
           items: [
             'Especificação, público e direção de produto.',
             'Identidade: o Doti é uma bolha da cartela, um domo translúcido sobre um anel de alumínio.',
-            'UX/UI testando várias versões de cada tela, do mascote ao tema escuro, com um tom de voz acolhedor em três idiomas.',
+            'UX/UI do mascote, das telas e do tema escuro, testando várias versões de cada tela, e o tom de voz nos três idiomas.',
             'Implementação assistida por IA (Claude Code), testes e preparação para a Play Store.',
           ],
         },
@@ -261,11 +267,11 @@ export const projects: Project[] = [
         decisions: {
           title: 'Decisões de design e engenharia',
           items: [
-            { title: 'A cartela como metáfora', text: 'Tudo nasce do blister: a bolha do Doti, os alvéolos dos dias e o alumínio dos cards. A identidade ficou autoral na quarta rodada de exploração, depois de descartar cores vivas e animação demais.' },
+            { title: 'A cartela como metáfora', text: 'A bolha do Doti, os alvéolos dos dias e o alumínio dos cards vêm do blister. Cheguei nisso na quarta rodada de exploração, depois de descartar cores vivas e animação demais.' },
             { title: 'Estado por forma, não só por cor', text: 'Tomada, atrasada, esquecida, pausa e futura têm formas diferentes na cartela, para quem não distingue as cores também entender o dia.' },
             { title: 'Sem culpa e sem orientação clínica', text: 'O app não recomenda conduta. No esquecimento, só um dia sem registro pode ser confirmado, e o resumo mostra os fatos e a bula.' },
             { title: 'Privado por padrão', text: 'Sem conta, sem analytics e sem permissão de internet. Registros em Room, configuração em DataStore e backup do sistema desligado.' },
-            { title: 'Camadas que se conferem', text: 'Com a IA, escolhi Kotlin e Jetpack Compose em camadas de domínio, aplicação, infraestrutura e interfaces. Konsist confere as regras da arquitetura, Roborazzi compara as telas com imagens gravadas e testes de ponta a ponta rodam no aparelho.' },
+            { title: 'Arquitetura testada', text: 'Com a IA, escolhi Kotlin e Jetpack Compose, com o código separado em domínio, aplicação, infraestrutura e interfaces. O Konsist confere essas regras, o Roborazzi compara as telas com imagens gravadas e os testes de ponta a ponta rodam no aparelho.' },
           ],
         },
         outcome: {
@@ -279,10 +285,11 @@ export const projects: Project[] = [
         name: 'Doti',
         tagline: 'Birth control pill reminder',
         badge: 'Personal project',
+        year: '2026',
         summary:
-          'A calm, private reminder for people on the birth control pill, from visual concept to Android app, built with AI-assisted development.',
+          'A calm, private birth control pill reminder that I designed and built with AI-assisted development.',
         intro:
-          'A calm, private reminder for people on the birth control pill. Doti answers "did I take it today?" at a glance, reminds you at dose time, helps you check missed pills and reminds you to buy the next pack. No guilt and no account: your data stays on the device.',
+          'An Android app that reminds you at pill time, shows on the first screen whether today’s dose is taken and helps you check missed pills. It needs no account, and the data stays on the phone.',
         meta: [
           { label: 'Type', value: 'Personal project' },
           { label: 'Role', value: 'Product, UX/UI and development' },
@@ -292,8 +299,8 @@ export const projects: Project[] = [
         context: {
           title: 'The problem',
           paragraphs: [
-            'Pill apps tend to repeat the pink, floral look of the category, and remembering a dose becomes one more chore. Day to day, the question is simple: did I take it today? And when a pill gets missed, the moment calls for calm, not a scolding.',
-            'Doti was designed for people starting their first pack, people with irregular routines and people who keep running out of pills. The answer has to come in a second, and the data has to stay with the person.',
+            'Pill apps tend to repeat the pink, floral look of the category, and logging a dose becomes one more chore. The daily question is simple: did I take it today? When a pill gets missed, people need clear information without a scolding.',
+            'I designed Doti for people on their first pack, people with irregular routines and people who keep running out of pills.',
           ],
         },
         role: {
@@ -301,7 +308,7 @@ export const projects: Project[] = [
           items: [
             'Specs, audience and product direction.',
             'Identity: Doti is a blister bubble, a translucent dome over an aluminum ring.',
-            'UX/UI by trying several versions of each screen, from the mascot to the dark theme, with a warm tone of voice in three languages.',
+            'UX/UI for the mascot, the screens and the dark theme, trying several versions of each screen, plus the tone of voice in three languages.',
             'AI-assisted implementation (Claude Code), testing and Play Store preparation.',
           ],
         },
@@ -321,11 +328,11 @@ export const projects: Project[] = [
         decisions: {
           title: 'Design & engineering decisions',
           items: [
-            { title: 'The pack as the metaphor', text: 'Everything comes from the blister: the Doti bubble, the pill sockets and the aluminum cards. The identity became its own in the fourth exploration round, after dropping bright colors and too much animation.' },
+            { title: 'The pack as the metaphor', text: 'The Doti bubble, the pill sockets and the aluminum cards come from the blister. I got there in the fourth exploration round, after dropping bright colors and too much animation.' },
             { title: 'State by shape, not just color', text: 'Taken, late, missed, break and upcoming days have different shapes on the pack, so people who cannot tell the colors apart still read the day.' },
             { title: 'No guilt, no clinical advice', text: 'The app never recommends what to do. For missed pills, only a day with no record can be confirmed, and the summary shows the facts and the leaflet.' },
             { title: 'Private by default', text: 'No account, no analytics and no internet permission. Records in Room, settings in DataStore and system backup turned off.' },
-            { title: 'Layers that check themselves', text: 'Working with AI, I chose Kotlin and Jetpack Compose with domain, application, infrastructure and interface layers. Konsist checks the architecture rules, Roborazzi compares screens against recorded images and end-to-end tests run on the device.' },
+            { title: 'Tested architecture', text: 'Working with AI, I chose Kotlin and Jetpack Compose, with the code split into domain, application, infrastructure and interface layers. Konsist checks those rules, Roborazzi compares screens against recorded images and end-to-end tests run on the device.' },
           ],
         },
         outcome: {
@@ -341,7 +348,7 @@ export const projects: Project[] = [
     slug: 'kynori',
     hue: 'violet',
     screenTone: '#faf6f1',
-    stack: ['Claude Code', 'Codex', 'React', 'TypeScript', 'Capacitor'],
+    stack: ['React', 'TypeScript', 'Capacitor', 'Claude Code', 'Codex'],
     links: {
       preview: 'https://kynori.vercel.app/#/',
       github: ['https://github.com/isabelafagundes/kynori'],
@@ -361,10 +368,11 @@ export const projects: Project[] = [
         name: 'Kynori',
         tagline: 'Acompanhamento de treinos',
         badge: 'Projeto pessoal',
+        year: '2026',
         summary:
-          'Projeto pessoal conduzido com desenvolvimento assistido por IA, da especificação funcional e UX/UI à prototipação, aos testes e à evolução do produto.',
+          'App de treino que planejei, desenhei e construí com desenvolvimento assistido por IA, com fichas, registro de séries e histórico de evolução.',
         intro:
-          'Movimento que vira progresso. Um app de treino para organizar rotinas, registrar musculação e cardio com o mínimo de atrito e tornar a evolução visível, sem transformar o treino em um painel complexo.',
+          'Um app de treino para montar fichas, registrar musculação e cardio em poucos toques e ver a evolução de cada exercício.',
         meta: [
           { label: 'Tipo', value: 'Projeto pessoal' },
           { label: 'Papel', value: 'Produto, UX/UI e desenvolvimento' },
@@ -374,8 +382,8 @@ export const projects: Project[] = [
         context: {
           title: 'O problema',
           paragraphs: [
-            'Apps de treino costumam errar para um de dois lados: planilhas disfarçadas, cheias de campos, ou apps barulhentos com linguagem de "treinador gritando metas". Nos dois casos, registrar um treino vira trabalho, e a constância sofre.',
-            'O Kynori parte da rotina real: treinos mudam, cargas variam, fichas são copiadas e nem todo dia precisa virar uma análise profunda. O sucesso não é o usuário passar mais tempo no app, e sim treinar melhor e seguir em movimento.',
+            'Apps de treino costumam ser planilhas cheias de campos ou apps que cobram metas o tempo todo. Nos dois casos, registrar o treino vira trabalho e a constância cai.',
+            'O Kynori parte da rotina real, em que treinos mudam, cargas variam e fichas são copiadas. A ideia é registrar rápido e voltar ao treino.',
           ],
         },
         role: {
@@ -413,7 +421,7 @@ export const projects: Project[] = [
         outcome: {
           title: 'Aprendizados',
           paragraphs: [
-            'O Kynori foi meu laboratório para conduzir um produto de ponta a ponta com IA: especificar bem, prototipar rápido e revisar com critério. A qualidade do resultado veio menos de gerar código e mais de decidir o que construir e o que deixar de fora.',
+            'No Kynori aprendi a conduzir um produto inteiro com IA. O que mais pesou no resultado foi escrever boas especificações e decidir o que ficava de fora.',
           ],
         },
       },
@@ -421,10 +429,11 @@ export const projects: Project[] = [
         name: 'Kynori',
         tagline: 'Workout tracking app',
         badge: 'Personal project',
+        year: '2026',
         summary:
-          'Personal project driven by AI-assisted development, from functional specs and UX/UI to prototyping, testing and product evolution.',
+          'A workout app I planned, designed and built with AI-assisted development, with plans, set logging and progress history.',
         intro:
-          'Movement that becomes progress. A workout app to organize routines, log strength and cardio sessions with minimal friction and make progress visible, without turning training into a complex dashboard.',
+          'A workout app to build plans, log strength and cardio in a few taps and see the progress of each exercise.',
         meta: [
           { label: 'Type', value: 'Personal project' },
           { label: 'Role', value: 'Product, UX/UI and development' },
@@ -434,8 +443,8 @@ export const projects: Project[] = [
         context: {
           title: 'The problem',
           paragraphs: [
-            'Workout apps usually fail in one of two ways: spreadsheets in disguise, full of fields, or loud apps that sound like a coach yelling goals. Either way, logging a workout becomes a chore, and consistency suffers.',
-            "Kynori starts from real routines: workouts change, loads vary, plans get copied and not every day needs deep analysis. Success isn't more time in the app. It's training better and staying in motion.",
+            'Workout apps tend to be spreadsheets full of fields or apps that keep pushing goals. Either way, logging a workout becomes a chore and consistency drops.',
+            "Kynori starts from real routines, where workouts change, loads vary and plans get copied. The goal is to log quickly and get back to training.",
           ],
         },
         role: {
@@ -473,7 +482,7 @@ export const projects: Project[] = [
         outcome: {
           title: 'Learnings',
           paragraphs: [
-            'Kynori was my lab for running a product end to end with AI: write good specs, prototype fast and review with judgment. The quality came less from generating code and more from deciding what to build and what to leave out.',
+            'Kynori taught me to run a whole product with AI. What mattered most for the result was writing good specs and deciding what to leave out.',
           ],
         },
       },
@@ -483,7 +492,7 @@ export const projects: Project[] = [
     slug: 'leituramiga',
     hue: 'rose',
     screenTone: '#ebeee6',
-    stack: ['Flutter', 'Dart', 'Java', 'Quarkus', 'MySQL'],
+    stack: ['Flutter', 'Java', 'Quarkus', 'MySQL', 'Dart'],
     links: {
       preview: 'https://leituramiga.vercel.app',
       github: [
@@ -512,14 +521,14 @@ export const projects: Project[] = [
         name: 'LeiturAmiga',
         tagline: 'Compartilhamento de livros',
         badge: 'TCC · FATEC',
+        year: '2024',
         summary:
-          'Plataforma full-stack desenvolvida de ponta a ponta: interface, APIs, arquitetura e modelagem de dados. TCC com nota máxima.',
+          'Um dos meus primeiros projetos: uma plataforma de troca de livros que fiz sozinha, com front-end em Flutter e API em Java. TCC com nota máxima.',
         intro:
-          'Uma plataforma para trocar, emprestar e doar livros entre estudantes e democratizar o acesso à leitura. Desenvolvida de ponta a ponta, do Flutter à API em Quarkus.',
+          'Um dos meus primeiros projetos, que fiz sozinha em Flutter e Quarkus. É uma plataforma para estudantes trocarem, emprestarem e doarem livros.',
         meta: [
           { label: 'Tipo', value: 'Trabalho de graduação' },
           { label: 'Instituição', value: 'FATEC Santana de Parnaíba' },
-          { label: 'Ano', value: '2024' },
           { label: 'Resultado', value: 'Nota máxima' },
           { label: 'Status', value: 'Preview com dados fictícios' },
         ],
@@ -527,7 +536,7 @@ export const projects: Project[] = [
           title: 'O problema',
           paragraphs: [
             'Segundo o PISA 2022, metade dos estudantes brasileiros avaliados teve baixo desempenho em leitura, e os melhores resultados se concentraram nas classes mais privilegiadas. O preço do livro é uma barreira real.',
-            'O LeiturAmiga nasce para reduzir essa barreira: conectar quem tem livros parados na estante a quem quer ler, começando pelas comunidades universitárias.',
+            'O LeiturAmiga liga quem tem livros parados na estante a quem quer ler, começando pelas universidades.',
           ],
         },
         role: {
@@ -556,14 +565,14 @@ export const projects: Project[] = [
           title: 'Decisões técnicas',
           items: [
             { title: 'Flutter na web', text: 'Uma única base de código com layout adaptativo: menu lateral no desktop e navegação inferior no celular.' },
-            { title: 'Quarkus no back-end', text: 'APIs de alta performance e baixo consumo de recursos, adequadas a um projeto com infraestrutura enxuta.' },
+            { title: 'Quarkus no back-end', text: 'APIs rápidas e leves, que cabem numa infraestrutura pequena.' },
             { title: 'Dados relacionais', text: 'Usuários, livros, instituições e localização modelados em MySQL, documentados em UML.' },
           ],
         },
         outcome: {
           title: 'Resultado',
           paragraphs: [
-            'O projeto foi aprovado com nota máxima. Ele não está em produção: o link abre um preview com dados fictícios, para mostrar o fluxo completo. Foi minha primeira experiência construindo um produto completo, da pergunta "por quê?" ao deploy.',
+            'O projeto foi aprovado com nota máxima. Ele não está em produção, e o link abre um preview com dados fictícios que mostra o fluxo completo. Foi a primeira vez que construí um produto inteiro sozinha.',
           ],
         },
       },
@@ -571,14 +580,14 @@ export const projects: Project[] = [
         name: 'LeiturAmiga',
         tagline: 'Book sharing platform',
         badge: 'Thesis · FATEC',
+        year: '2024',
         summary:
-          'Full-stack platform built end to end: interface, APIs, architecture and data modeling. Final thesis project, graded with top marks.',
+          'One of my first projects: a book sharing platform I built on my own, with a Flutter front-end and a Java API. Final thesis project, graded with top marks.',
         intro:
-          'A platform for students to trade, lend and donate books and make reading more accessible. Built end to end, from Flutter to a Quarkus API.',
+          'One of my first projects, built on my own in Flutter and Quarkus. It is a platform for students to trade, lend and donate books.',
         meta: [
           { label: 'Type', value: 'Final thesis project' },
           { label: 'Institution', value: 'FATEC Santana de Parnaíba' },
-          { label: 'Year', value: '2024' },
           { label: 'Result', value: 'Top marks' },
           { label: 'Status', value: 'Preview with mock data' },
         ],
@@ -586,7 +595,7 @@ export const projects: Project[] = [
           title: 'The problem',
           paragraphs: [
             'According to PISA 2022, half of the Brazilian students assessed performed poorly in reading, and the best results were concentrated among wealthier students. The price of books is a real barrier.',
-            'LeiturAmiga was created to lower that barrier: connecting people with books sitting on their shelves to people who want to read, starting with university communities.',
+            'LeiturAmiga connects people with books sitting on their shelves to people who want to read, starting with universities.',
           ],
         },
         role: {
@@ -615,14 +624,14 @@ export const projects: Project[] = [
           title: 'Technical decisions',
           items: [
             { title: 'Flutter on the web', text: 'A single codebase with an adaptive layout: side menu on desktop and bottom navigation on mobile.' },
-            { title: 'Quarkus back-end', text: 'High-performance, low-footprint APIs, a good fit for a project with lean infrastructure.' },
+            { title: 'Quarkus back-end', text: 'Fast, light APIs that fit on small infrastructure.' },
             { title: 'Relational data', text: 'Users, books, institutions and location modeled in MySQL and documented in UML.' },
           ],
         },
         outcome: {
           title: 'Outcome',
           paragraphs: [
-            'The project was approved with top marks. It is not in production: the link opens a preview with mock data that shows the full flow. It was my first time building a complete product, from the "why?" to deployment.',
+            'The project was approved with top marks. It is not in production, and the link opens a preview with mock data that shows the full flow. It was the first time I built a whole product on my own.',
           ],
         },
       },

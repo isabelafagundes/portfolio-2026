@@ -36,7 +36,9 @@ export function ProjectPage({ project }: { project: Project }) {
           </Link>
           <span className="project__badge">{c.badge}</span>
         </div>
-        <p className="case__tagline">{c.tagline}</p>
+        <p className="case__tagline">
+          {c.tagline} <span className="case__year">· {c.year}</span>
+        </p>
         <h1 className="case__name chrome-text">{c.name}</h1>
         <p className="case__intro">{c.intro}</p>
         <div className="case__actions">

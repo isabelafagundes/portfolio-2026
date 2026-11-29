@@ -60,7 +60,7 @@ export const content: Record<Lang, Content> = {
       eyebrow: 'Portfolio · 2026',
       role: 'Desenvolvedora Full-stack',
       intro:
-        'Do front ao back: interfaces em Flutter, APIs em Go e Java, integrações de pagamento e fluxos fiscais, do totem de autoatendimento à palma da mão.',
+        'Gosto de entender como as coisas funcionam por inteiro, da experiência de quem usa à lógica por trás de cada aplicação.',
       ctaProjects: 'Ver projetos',
       ctaContact: 'Fale comigo',
       location: 'São Paulo, SP',
@@ -228,7 +228,7 @@ export const content: Record<Lang, Content> = {
       eyebrow: 'Portfolio · 2026',
       role: 'Full-stack Developer',
       intro:
-        'Front to back: Flutter interfaces, Go and Java APIs, payment integrations and tax flows, from self-service kiosks to the palm of your hand.',
+        'I like to understand how things work as a whole, from the experience of the people who use them to the logic behind each application.',
       ctaProjects: 'See projects',
       ctaContact: 'Get in touch',
       location: 'São Paulo, Brazil',

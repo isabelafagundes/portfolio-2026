@@ -53,23 +53,26 @@ export function Projects() {
               <div className="project__aura" aria-hidden="true" />
               <div className="project__glass">
                 <div className="project__top">
-                  <span className="project__index">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="project__when">
+                    <span className="project__index">{String(i + 1).padStart(2, '0')}</span>
+                    {c.year}
+                  </span>
                   <span className="project__badge">{c.badge}</span>
                 </div>
                 <ProjectShots project={p} />
                 <div className="project__body">
-                  <p className="project__tagline">{c.tagline}</p>
                   <h3 className="project__name">{c.name}</h3>
                   <p className="project__desc">{c.summary}</p>
+                  {/* No card, só as quatro tecnologias principais; a página do projeto lista todas */}
+                  <ul className="project__stack" aria-label={t.projects.stack}>
+                    {p.stack.slice(0, 4).map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
                   {/* Só o botão abre o projeto: tocar no resto do card não atrapalha o scroll */}
                   <Link href={projectPath(p.slug)} className="project__cta" aria-label={`${t.projects.viewCase}: ${c.name}`}>
                     {t.projects.viewCase} <ArrowIcon />
                   </Link>
-                  <ul className="project__stack" aria-label={t.projects.stack}>
-                    {p.stack.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             </article>
